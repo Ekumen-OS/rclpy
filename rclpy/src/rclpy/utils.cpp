@@ -86,7 +86,7 @@ get_view_bridge(py::handle message_type)
   if (!bridge->type_support || !bridge->wrap_loan || !bridge->unwrap_constraints ||
     !bridge->plain_type_support || !bridge->create_view || !bridge->create_plain ||
     !bridge->view_to_plain || !bridge->view_assign_plain || !bridge->copy_constraints ||
-    !bridge->constraints_compatible || !bridge->view_compatible)
+    !bridge->constraints_compatible || !bridge->view_compatible || !bridge->plain_compatible)
   {
     throw py::type_error("Incomplete region message type bridge");
   }

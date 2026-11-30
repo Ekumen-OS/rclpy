@@ -366,11 +366,11 @@ py::object Subscription::take_loaned_message()
     if (ret != RCL_RET_OK) {
       throw RCLError("Failed to take region copy");
     }
-    auto owned = bridge_->create_view();
-    bridge_->view_assign_plain(owned.get(), plain.get());
-    if (!bridge_->view_compatible(constraints_.get(), owned.get())) {
+    if (!bridge_->plain_compatible(constraints_.get(), plain.get())) {
       throw py::value_error("Received region copy exceeds constraints");
     }
+    auto owned = bridge_->create_view();
+    bridge_->view_assign_plain(owned.get(), plain.get());
     auto * message = owned.get();
     auto * wrapped = bridge_->wrap_loan(message, state, true);
     if (!wrapped) {
