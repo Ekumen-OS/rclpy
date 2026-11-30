@@ -114,13 +114,15 @@ void PublisherLoan::publish(
     }
     return;
   }
-  auto ret = rcl_publish_loaned_message(publisher_.get(), message_, nullptr);
-  if (ret != RCL_RET_PUBLISHER_INVALID) {
+  auto ret = rcl_publish_region_loan(publisher_.get(), &message_);
+  if (!message_) {
     state_->invalidate();
-    message_ = nullptr;
   }
   if (ret != RCL_RET_OK) {
     throw RCLError("Failed to publish region loan");
+  }
+  if (message_) {
+    throw std::runtime_error("Middleware did not consume the region loan");
   }
 }
 
